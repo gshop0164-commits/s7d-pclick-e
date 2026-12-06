@@ -45,10 +45,11 @@ try {
     buildDossier(out, caps),
   );
   // Say what actually landed, so a local run shows the hand-in is whole:
-  // the dossier's size and how many screenshots it carries.
+  // the dossier's size, how many screenshots it carries, and the game files.
   const dossierBytes = lstatSync(join(out, 'dossier.json')).size;
   const shotCount = readdirSync(join(out, 'screenshots')).filter((name) => !name.startsWith('.')).length;
-  console.log(`The Star Cartographer: dossier written (${dossierBytes.toLocaleString('en-US')} bytes, ${shotCount} screenshots) — the Fox is mapped and handed in.`);
+  const gameFiles = readdirSync(join(out, 'game'), { recursive: true }).filter((name) => !String(name).endsWith('/')).length;
+  console.log(`The Star Cartographer: dossier written (${dossierBytes.toLocaleString('en-US')} bytes, ${shotCount} screenshots, ${gameFiles} game files) — the Fox is mapped and handed in.`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
